@@ -5,7 +5,7 @@ import { getSacramentForms } from "@/lib/queries";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Formulir — Paroki Yohanes Gabriel Perboyre",
+  title: "Formulir — Paroki Santo Yohanes Gabriel Perboyre",
 };
 
 export const revalidate = 300;

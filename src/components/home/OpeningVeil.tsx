@@ -61,7 +61,7 @@ export function OpeningVeil() {
               "fadeIn calc(800ms * var(--m)) ease-out calc(320ms * var(--m)) both",
           }}
         >
-          Paroki Yohanes Gabriel Perboyre
+          Paroki Santo Yohanes Gabriel Perboyre
         </div>
       </div>
     </div>

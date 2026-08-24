@@ -17,7 +17,7 @@ export async function Footer() {
             <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 p-1">
               <Image src="/logo.png" alt="" width={28} height={28} className="h-full w-full object-contain" />
             </span>
-            Paroki YGP
+            Paroki St. YGP
           </div>
           <p className="mt-4 text-sm leading-relaxed text-parish-100/70">
             Bersatu dalam iman, tumbuh dalam kasih, dan berbagi sukacita Injil
@@ -114,7 +114,7 @@ export async function Footer() {
 
       <div className="border-t border-white/10 py-6">
         <Container className="text-center text-xs text-parish-100/60">
-          © {new Date().getFullYear()} Paroki Yohanes Gabriel Perboyre. Seluruh hak cipta dilindungi.
+          © {new Date().getFullYear()} Paroki Santo Yohanes Gabriel Perboyre. Seluruh hak cipta dilindungi.
         </Container>
       </div>
     </footer>

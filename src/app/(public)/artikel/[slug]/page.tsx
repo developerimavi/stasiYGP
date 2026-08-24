@@ -21,7 +21,7 @@ export async function generateMetadata({
   const result = await getArticleBySlug(slug);
   if (!result) return {};
   return {
-    title: `${result.article.title} — Paroki Yohanes Gabriel Perboyre`,
+    title: `${result.article.title} — Paroki Santo Yohanes Gabriel Perboyre`,
     description: stripHtmlExcerpt(result.article.content),
   };
 }

@@ -7,7 +7,7 @@ import { jakartaDateString } from "@/lib/format";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Jadwal Misa — Paroki Yohanes Gabriel Perboyre",
+  title: "Jadwal Misa — Paroki Santo Yohanes Gabriel Perboyre",
 };
 
 export const revalidate = 300;
@@ -37,7 +37,7 @@ export default async function JadwalMisaPage() {
     <PageSection
       eyebrow="Peribadatan"
       title="Jadwal Misa"
-      description="Jadwal perayaan Ekaristi mingguan di Paroki Yohanes Gabriel Perboyre. Silakan datang tepat waktu dan berpakaian sopan."
+      description="Jadwal perayaan Ekaristi mingguan di Paroki Santo Yohanes Gabriel Perboyre. Silakan datang tepat waktu dan berpakaian sopan."
     >
       <div className="grid items-start gap-x-16 gap-y-12 lg:grid-cols-3">
         <div className="space-y-12 lg:col-span-2">

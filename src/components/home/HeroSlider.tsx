@@ -6,6 +6,29 @@ import { useEffect, useRef, useState, useCallback } from "react";
 import { cn } from "@/lib/utils";
 import type { HeroSlide } from "@/types/database";
 
+/** Splits a headline into at most three roughly even lines. */
+function splitHeadline(title: string): string[] {
+  const words = title.split(" ").filter(Boolean);
+  if (words.length <= 3) return [title];
+
+  const count = title.length > 42 ? 3 : 2;
+  const target = Math.ceil(title.length / count);
+  const lines: string[] = [];
+  let current = "";
+
+  for (const word of words) {
+    const next = current ? current + " " + word : word;
+    if (current && next.length > target && lines.length < count - 1) {
+      lines.push(current);
+      current = word;
+    } else {
+      current = next;
+    }
+  }
+  if (current) lines.push(current);
+  return lines;
+}
+
 export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
   const [active, setActive] = useState(0);
   const photoRef = useRef<HTMLDivElement>(null);
@@ -68,10 +91,10 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
   if (slides.length === 0) return null;
 
   const slide = slides[active];
-  // Break the headline into words so each line can rise out of its own mask.
-  const words = slide.title.split(" ");
-  const mid = Math.ceil(words.length / 2);
-  const lines = words.length > 3 ? [words.slice(0, mid).join(" "), words.slice(mid).join(" ")] : [slide.title];
+  // Break the headline into lines so each can rise out of its own mask. Split
+  // on character count rather than word count, so a long trailing word like
+  // "Perboyre" does not leave one line far wider than the other.
+  const lines = splitHeadline(slide.title);
 
   return (
     <section className="relative min-h-[86vh] w-full overflow-hidden bg-neutral-900">
@@ -125,10 +148,10 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
 
         <h1
           key={slide.id}
-          className="m-0 max-w-4xl font-display text-[clamp(40px,5.6vw,92px)] leading-[.98] tracking-[-.015em] text-gold-400"
+          className="m-0 max-w-4xl font-display text-[clamp(32px,4.4vw,68px)] leading-[1.12] tracking-[-.01em] text-gold-400"
         >
           {lines.map((line, i) => (
-            <span key={i} className="block overflow-hidden pb-[.05em]">
+            <span key={i} className="block overflow-hidden pb-[.18em]">
               <span
                 className="block"
                 style={{

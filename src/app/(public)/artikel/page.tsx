@@ -6,7 +6,7 @@ import { getArticles, getCategories } from "@/lib/queries";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Artikel & Pengumuman — Paroki Yohanes Gabriel Perboyre",
+  title: "Artikel & Pengumuman — Paroki Santo Yohanes Gabriel Perboyre",
 };
 
 export const revalidate = 300;

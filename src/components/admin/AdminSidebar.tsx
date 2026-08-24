@@ -52,7 +52,7 @@ export function AdminSidebar({ email }: { email: string }) {
       <div className="flex items-center gap-2 border-b border-parish-100 px-5 py-4">
         <Image src="/logo.png" alt="" width={32} height={32} className="h-8 w-8 object-contain" />
         <div>
-          <p className="font-display text-sm leading-tight text-parish-900">Admin Paroki YGP</p>
+          <p className="font-display text-sm leading-tight text-parish-900">Admin Paroki St. YGP</p>
           <p className="truncate text-xs text-parish-700/60">{email}</p>
         </div>
       </div>

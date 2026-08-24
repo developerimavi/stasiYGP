@@ -9,7 +9,7 @@ import { getParishProfile } from "@/lib/queries";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Profil Paroki — Paroki Yohanes Gabriel Perboyre",
+  title: "Profil Paroki — Paroki Santo Yohanes Gabriel Perboyre",
 };
 
 export const revalidate = 300;

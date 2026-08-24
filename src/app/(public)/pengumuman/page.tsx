@@ -6,7 +6,7 @@ import { getAnnouncements } from "@/lib/queries";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Pengumuman — Paroki Yohanes Gabriel Perboyre",
+  title: "Pengumuman — Paroki Santo Yohanes Gabriel Perboyre",
 };
 
 export const revalidate = 300;

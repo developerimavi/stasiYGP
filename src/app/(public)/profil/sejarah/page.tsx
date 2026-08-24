@@ -4,7 +4,7 @@ import { getParishHistory } from "@/lib/queries";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Sejarah Paroki — Paroki Yohanes Gabriel Perboyre",
+  title: "Sejarah Paroki — Paroki Santo Yohanes Gabriel Perboyre",
 };
 
 export const revalidate = 300;
@@ -16,7 +16,7 @@ export default async function SejarahPage() {
     <PageSection
       eyebrow="Perjalanan Kami"
       title="Sejarah Paroki"
-      description="Perjalanan Paroki Yohanes Gabriel Perboyre dari masa ke masa."
+      description="Perjalanan Paroki Santo Yohanes Gabriel Perboyre dari masa ke masa."
     >
       <div>
         {history.map((h, i) => (

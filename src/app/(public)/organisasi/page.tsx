@@ -4,7 +4,7 @@ import { getOrganizationMembers } from "@/lib/queries";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Struktur Organisasi — Paroki Yohanes Gabriel Perboyre",
+  title: "Struktur Organisasi — Paroki Santo Yohanes Gabriel Perboyre",
 };
 
 export const revalidate = 300;

@@ -115,7 +115,7 @@ export function Header() {
         >
           <Image
             src="/logo.png"
-            alt="Logo Paroki Yohanes Gabriel Perboyre"
+            alt="Logo Paroki Santo Yohanes Gabriel Perboyre"
             width={56}
             height={56}
             className="h-14 w-14 object-contain"
@@ -125,7 +125,7 @@ export function Header() {
               Gereja Katolik
             </span>
             <span className="whitespace-nowrap font-display text-base sm:text-lg">
-              Paroki Yohanes Gabriel Perboyre
+              Paroki Santo Yohanes Gabriel Perboyre
             </span>
           </span>
         </Link>

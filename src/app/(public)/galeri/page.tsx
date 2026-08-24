@@ -5,7 +5,7 @@ import { getGalleries } from "@/lib/queries";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Galeri — Paroki Yohanes Gabriel Perboyre",
+  title: "Galeri — Paroki Santo Yohanes Gabriel Perboyre",
 };
 
 export const revalidate = 300;
@@ -17,7 +17,7 @@ export default async function GaleriPage() {
     <PageSection
       eyebrow="Dokumentasi"
       title="Galeri Foto"
-      description="Momen-momen kegiatan Paroki Yohanes Gabriel Perboyre."
+      description="Momen-momen kegiatan Paroki Santo Yohanes Gabriel Perboyre."
     >
       <div className="space-y-16">
         {galleries.map((g, i) => (

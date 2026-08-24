@@ -5,7 +5,7 @@ import { getSocialMinistries } from "@/lib/queries";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Karya Sosial — Paroki Yohanes Gabriel Perboyre",
+  title: "Karya Sosial — Paroki Santo Yohanes Gabriel Perboyre",
 };
 
 export const revalidate = 300;
@@ -19,7 +19,7 @@ export default async function KaryaSosialPage() {
     <PageSection
       eyebrow="Pelayanan Kasih"
       title="Karya Sosial"
-      description="Wujud kepedulian dan pelayanan kasih Paroki Yohanes Gabriel Perboyre kepada sesama."
+      description="Wujud kepedulian dan pelayanan kasih Paroki Santo Yohanes Gabriel Perboyre kepada sesama."
     >
       <div className="grid items-start gap-x-14 gap-y-12 lg:grid-cols-2">
         {ministries.map((m, i) => {

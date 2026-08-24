@@ -5,7 +5,7 @@ import { getTerritories } from "@/lib/queries";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Wilayah & Lingkungan — Paroki Yohanes Gabriel Perboyre",
+  title: "Wilayah & Lingkungan — Paroki Santo Yohanes Gabriel Perboyre",
 };
 
 export const revalidate = 300;
@@ -17,7 +17,7 @@ export default async function WilayahPage() {
     <PageSection
       eyebrow="Struktur Teritorial"
       title="Wilayah & Lingkungan"
-      description="Pembagian wilayah dan lingkungan umat Paroki Yohanes Gabriel Perboyre."
+      description="Pembagian wilayah dan lingkungan umat Paroki Santo Yohanes Gabriel Perboyre."
     >
       <div className="grid items-start gap-x-14 gap-y-14 lg:grid-cols-2">
         {territories.map((t, i) => (

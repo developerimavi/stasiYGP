@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 import type { Pastor } from "@/types/database";
 
 export const metadata: Metadata = {
-  title: "Para Pastor — Paroki Yohanes Gabriel Perboyre",
+  title: "Para Pastor — Paroki Santo Yohanes Gabriel Perboyre",
 };
 
 export const revalidate = 300;
@@ -70,7 +70,7 @@ export default async function PastorPage() {
     <PageSection
       eyebrow="Gembala Umat"
       title="Para Pastor"
-      description="Para pastor yang melayani dan pernah berkarya di Paroki Yohanes Gabriel Perboyre."
+      description="Para pastor yang melayani dan pernah berkarya di Paroki Santo Yohanes Gabriel Perboyre."
     >
       <div className="space-y-14">
         <div>
