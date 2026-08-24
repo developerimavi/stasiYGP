@@ -47,7 +47,7 @@ export default async function EditPastorPage({
               name: "priest_type",
               label: "Tipe",
               options: [
-                { value: "Pastor Paroki", label: "Pastor Paroki" },
+                { value: "Pastor Kepala Paroki", label: "Pastor Kepala Paroki" },
                 { value: "Pastor Rekan", label: "Pastor Rekan" },
               ],
             },
