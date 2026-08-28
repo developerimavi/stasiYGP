@@ -5,6 +5,7 @@ import { AnnouncementSection } from "@/components/home/AnnouncementSection";
 import { LiturgicalTodayCard } from "@/components/home/LiturgicalTodayCard";
 import { WelcomeModal } from "@/components/home/WelcomeModal";
 import { OpeningVeil } from "@/components/home/OpeningVeil";
+import { TerritoryLogosSection } from "@/components/home/TerritoryLogosSection";
 import {
   getHeroSlides,
   getAllMassSchedules,
@@ -35,6 +36,7 @@ export default async function HomePage() {
       <HeroSlider slides={slides} />
       {liturgicalDay && <LiturgicalTodayCard day={liturgicalDay} />}
       <MassScheduleSection schedules={schedules} />
+      <TerritoryLogosSection />
       <AnnouncementSection announcements={announcements} />
       <LatestArticlesSection articles={articles} />
     </div>
