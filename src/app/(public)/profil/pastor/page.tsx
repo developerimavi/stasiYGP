@@ -25,17 +25,17 @@ function PastorEntry({ pastor }: { pastor: Pastor }) {
     <div className="border-b border-parish-100 py-8">
       <div className="flex flex-col gap-5 sm:flex-row">
         {pastor.photo_url ? (
-          <div className="relative h-32 w-32 shrink-0 overflow-hidden border border-parish-100">
+          <div className="relative h-[300px] w-[200px] shrink-0 overflow-hidden border border-parish-100">
             <Image
               src={pastor.photo_url}
               alt={pastor.name}
               fill
               className="object-cover"
-              sizes="128px"
+              sizes="200px"
             />
           </div>
         ) : (
-          <div className="flex h-32 w-32 shrink-0 items-center justify-center bg-parish-50 font-display text-3xl text-parish-500">
+          <div className="flex h-[300px] w-[200px] shrink-0 items-center justify-center bg-parish-50 font-display text-5xl text-parish-500">
             {initials}
           </div>
         )}
