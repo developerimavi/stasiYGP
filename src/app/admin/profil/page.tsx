@@ -10,9 +10,9 @@ import { redirect } from "next/navigation";
 export default async function AdminProfilPage({
   searchParams,
 }: {
-  searchParams: Promise<{ success?: string }>;
+  searchParams: Promise<{ success?: string; error?: string }>;
 }) {
-  const { success } = await searchParams;
+  const { success, error } = await searchParams;
   const profile = await getParishProfile();
 
   async function action(formData: FormData) {
@@ -20,7 +20,13 @@ export default async function AdminProfilPage({
     const values = formToValues(formData);
     const supabase = await createAuthClient();
     const { error } = await supabase.from("parish_profile").upsert({ id: 1, ...values });
-    if (error) throw new Error(error.message);
+    // Surface the failure on the page instead of throwing: a throw here renders
+    // a bare 500 with the reason stripped in production, which gives the admin
+    // nothing to act on (e.g. a column that exists in the code but not yet in
+    // the database because its migration has not been run).
+    if (error) {
+      redirect(`/admin/profil?error=${encodeURIComponent(error.message)}`);
+    }
     revalidatePath("/admin/profil");
     revalidatePath("/profil");
     revalidatePath("/", "layout");
@@ -31,6 +37,7 @@ export default async function AdminProfilPage({
     <Container className="max-w-2xl px-6 py-10 lg:px-10">
       <h1 className="font-display text-2xl text-parish-900">Profil Paroki</h1>
       {success && <Banner type="success" message="Perubahan berhasil disimpan." className="mt-6" />}
+      {error && <Banner type="error" message={`Gagal menyimpan: ${error}`} className="mt-6" />}
       <div className="mt-6">
         <SimpleForm
           cancelHref="/admin"
