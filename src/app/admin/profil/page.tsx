@@ -57,6 +57,14 @@ export default async function AdminProfilPage({
             { type: "richtext", name: "about_saint", label: "Tentang Santo Pelindung" },
             { type: "richtext", name: "vision", label: "Visi" },
             { type: "richtext", name: "mission", label: "Misi" },
+            { type: "image", name: "history_photo_1", label: "Riwayat Santo Pelindung 1" },
+            { type: "image", name: "history_photo_2", label: "Riwayat Santo Pelindung 2" },
+            { type: "image", name: "history_photo_3", label: "Riwayat Santo Pelindung 3" },
+            { type: "image", name: "history_photo_4", label: "Riwayat Santo Pelindung 4" },
+            { type: "image", name: "history_photo_5", label: "Riwayat Santo Pelindung 5" },
+            { type: "image", name: "history_photo_6", label: "Riwayat Santo Pelindung 6" },
+            { type: "image", name: "history_photo_7", label: "Riwayat Santo Pelindung 7" },
+            { type: "image", name: "history_photo_8", label: "Riwayat Santo Pelindung 8" },
           ]}
         />
       </div>

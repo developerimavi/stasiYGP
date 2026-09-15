@@ -5,6 +5,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
 import { ParishMap } from "@/components/ParishMap";
 import { RichTextContent } from "@/components/ui/RichTextContent";
+import { HistoryPhotoSlider } from "@/components/profil/HistoryPhotoSlider";
 import { getParishProfile } from "@/lib/queries";
 import type { Metadata } from "next";
 
@@ -19,6 +20,19 @@ export default async function ProfilPage() {
 
   if (!profile) return null;
 
+  // Eight fixed columns rather than a child table; drop the empty ones so the
+  // slider only shows pages that have actually been uploaded.
+  const historyPhotos = [
+    profile.history_photo_1,
+    profile.history_photo_2,
+    profile.history_photo_3,
+    profile.history_photo_4,
+    profile.history_photo_5,
+    profile.history_photo_6,
+    profile.history_photo_7,
+    profile.history_photo_8,
+  ].filter((u): u is string => Boolean(u));
+
   return (
     <Container className="py-16">
       <SectionHeading
@@ -31,7 +45,9 @@ export default async function ProfilPage() {
         <div className="space-y-10 lg:col-span-2">
           {profile.about_saint && (
             <div>
-              <h2 className="font-display text-xl text-parish-900">Tentang Santo Pelindung</h2>
+              <h2 className="font-display text-xl text-parish-900">
+                Tentang Santo Pelindung
+              </h2>
               <RichTextContent
                 html={profile.about_saint}
                 className="mt-4 text-base text-parish-800/90"
@@ -72,46 +88,57 @@ export default async function ProfilPage() {
           </div>
         </div>
 
-        <Card className="h-fit space-y-4 p-6">
-          <h3 className="text-sm font-semibold uppercase tracking-wide text-gold-600">
-            Kontak & Alamat
-          </h3>
-          <div className="flex items-start gap-2 text-sm text-parish-800">
-            <MapPin size={16} className="mt-0.5 shrink-0 text-parish-500" />
-            <RichTextContent html={profile.address} />
-          </div>
-          {profile.phone1 && (
-            <p className="flex items-center gap-2 text-sm text-parish-800">
-              <Phone size={16} className="shrink-0 text-parish-500" />
-              {profile.phone1}
-            </p>
-          )}
-          {profile.email && (
-            <p className="flex items-center gap-2 text-sm text-parish-800">
-              <Mail size={16} className="shrink-0 text-parish-500" />
-              {profile.email}
-            </p>
-          )}
-          {profile.office_hours && (
-            <div className="flex items-start gap-2 text-sm text-parish-800">
-              <Clock size={16} className="mt-0.5 shrink-0 text-parish-500" />
-              <RichTextContent html={profile.office_hours} />
-            </div>
+        <div className="h-fit space-y-6">
+          {historyPhotos.length > 0 && (
+            <Card className="p-6">
+              <HistoryPhotoSlider photos={historyPhotos} />
+            </Card>
           )}
 
-          <div className="space-y-3 pt-2">
-            <ParishMap src={profile.map_embed_url} title={`Lokasi ${profile.stasi_name}`} />
-            <a
-              href="https://www.google.com/maps?q=-7.2703455,112.812843"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-parish-600 hover:text-parish-700"
-            >
-              Buka di Google Maps
-              <ExternalLink size={13} />
-            </a>
-          </div>
-        </Card>
+          <Card className="space-y-4 p-6">
+            <h3 className="text-sm font-semibold uppercase tracking-wide text-gold-600">
+              Kontak & Alamat
+            </h3>
+            <div className="flex items-start gap-2 text-sm text-parish-800">
+              <MapPin size={16} className="mt-0.5 shrink-0 text-parish-500" />
+              <RichTextContent html={profile.address} />
+            </div>
+            {profile.phone1 && (
+              <p className="flex items-center gap-2 text-sm text-parish-800">
+                <Phone size={16} className="shrink-0 text-parish-500" />
+                {profile.phone1}
+              </p>
+            )}
+            {profile.email && (
+              <p className="flex items-center gap-2 text-sm text-parish-800">
+                <Mail size={16} className="shrink-0 text-parish-500" />
+                {profile.email}
+              </p>
+            )}
+            {profile.office_hours && (
+              <div className="flex items-start gap-2 text-sm text-parish-800">
+                <Clock size={16} className="mt-0.5 shrink-0 text-parish-500" />
+                <RichTextContent html={profile.office_hours} />
+              </div>
+            )}
+
+            <div className="space-y-3 pt-2">
+              <ParishMap
+                src={profile.map_embed_url}
+                title={`Lokasi ${profile.stasi_name}`}
+              />
+              <a
+                href="https://www.google.com/maps?q=-7.2703455,112.812843"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-parish-600 hover:text-parish-700"
+              >
+                Buka di Google Maps
+                <ExternalLink size={13} />
+              </a>
+            </div>
+          </Card>
+        </div>
       </div>
     </Container>
   );

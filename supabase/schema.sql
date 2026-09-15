@@ -228,7 +228,15 @@ create table parish_profile (
   map_embed_url text,
   about_saint text,
   vision text,
-  mission text
+  mission text,
+  history_photo_1 text,
+  history_photo_2 text,
+  history_photo_3 text,
+  history_photo_4 text,
+  history_photo_5 text,
+  history_photo_6 text,
+  history_photo_7 text,
+  history_photo_8 text
 );
 
 create table parish_history (

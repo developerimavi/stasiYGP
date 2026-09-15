@@ -206,6 +206,14 @@ export interface ParishProfile {
   about_saint: string | null;
   vision: string | null;
   mission: string | null;
+  history_photo_1: string | null;
+  history_photo_2: string | null;
+  history_photo_3: string | null;
+  history_photo_4: string | null;
+  history_photo_5: string | null;
+  history_photo_6: string | null;
+  history_photo_7: string | null;
+  history_photo_8: string | null;
 }
 
 export interface ParishHistory {
