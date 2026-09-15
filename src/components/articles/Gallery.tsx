@@ -1,7 +1,17 @@
 import Image from "next/image";
-import type { ArticleImage } from "@/types/database";
 
-export function Gallery({ images }: { images: ArticleImage[] }) {
+/**
+ * Article and announcement images are separate tables that differ only in
+ * their foreign key, so the gallery takes just the fields it renders and
+ * serves both.
+ */
+type GalleryImageItem = {
+  id: string;
+  image_url: string;
+  caption: string | null;
+};
+
+export function Gallery({ images }: { images: GalleryImageItem[] }) {
   if (images.length === 0) return null;
 
   return (

@@ -4,6 +4,7 @@ import { ArrowLeft, Megaphone, Paperclip } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Badge } from "@/components/ui/Badge";
 import { RichTextContent } from "@/components/ui/RichTextContent";
+import { Gallery } from "@/components/articles/Gallery";
 import { formatDate, stripHtmlExcerpt } from "@/lib/format";
 import { getAnnouncementBySlug } from "@/lib/queries";
 import type { Metadata } from "next";
@@ -33,7 +34,7 @@ export default async function AnnouncementDetailPage({
   const result = await getAnnouncementBySlug(slug);
   if (!result) notFound();
 
-  const { announcement } = result;
+  const { announcement, images } = result;
 
   return (
     <Container className="max-w-3xl py-16">
@@ -66,6 +67,12 @@ export default async function AnnouncementDetailPage({
         html={announcement.content}
         className="mt-8 text-base text-parish-800/90"
       />
+
+      {images.length > 0 && (
+        <div className="mt-10">
+          <Gallery images={images} />
+        </div>
+      )}
 
       {announcement.attachment_url && (
         <div className="mt-8 border-t border-parish-100 pt-8">
