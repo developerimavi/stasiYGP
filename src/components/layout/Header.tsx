@@ -121,9 +121,6 @@ export function Header() {
             className="h-14 w-14 object-contain"
           />
           <span className="flex flex-col leading-tight">
-            <span className="text-[11px] font-semibold uppercase tracking-wide text-gold-400">
-              Gereja Katolik
-            </span>
             <span className="whitespace-nowrap font-display text-base sm:text-lg">
               Paroki Santo Yohanes Gabriel Perboyre
             </span>

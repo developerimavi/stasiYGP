@@ -251,7 +251,7 @@ Setiap langkah bisa dinilai dan di-*rollback* sendiri-sendiri.
   berbeda jauh dari halaman dalamnya.
 - **Ganti font?** Cormorant + Karla menggantikan Fraunces + Plus Jakarta.
   Ini mengubah karakter seluruh situs bila diterapkan global.
-- **Header dua baris** yang baru dibuat ("Gereja Katolik / Paroki Yohanes
+- **Header** yang baru dibuat ("Paroki Yohanes
   Gabriel Perboyre") perlu disesuaikan warnanya untuk latar gelap.
 - **Tirai pembuka** muncul tiap kali halaman dibuka. Pertimbangkan menyimpan
   penanda di `sessionStorage` agar hanya tampil sekali per kunjungan —

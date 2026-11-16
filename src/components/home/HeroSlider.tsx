@@ -141,9 +141,6 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
                 "hairline calc(900ms * var(--m)) cubic-bezier(.22,1,.36,1) calc(200ms * var(--m)) both",
             }}
           />
-          <span className="text-[10px] uppercase tracking-[.34em] text-white/55">
-            Gereja Katolik
-          </span>
         </div>
 
         <h1

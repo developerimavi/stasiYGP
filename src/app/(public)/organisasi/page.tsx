@@ -19,7 +19,7 @@ export default async function OrganisasiPage() {
     <PageSection
       eyebrow="Kepengurusan"
       title="Struktur Organisasi"
-      description="Badan Gereja Katolik Paroki (BGKP) dan Dewan Pastoral Paroki (DPP) Yohanes Gabriel Perboyre."
+      description="Badan Paroki (BGKP) dan Dewan Pastoral Paroki (DPP) Yohanes Gabriel Perboyre."
     >
       <div className="grid items-start gap-x-16 gap-y-12 lg:grid-cols-2">
         <RevealItem i={1}>
@@ -27,7 +27,7 @@ export default async function OrganisasiPage() {
             BGKP
           </p>
           <h2 className="border-b border-parish-200/60 pb-5 font-display text-2xl text-parish-900">
-            Badan Gereja Katolik Paroki
+            Badan Paroki
           </h2>
           <div className="mt-6">
             <OrganizationTree members={bgks} />
