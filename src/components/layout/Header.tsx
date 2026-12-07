@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Menu, X, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { Container } from "@/components/ui/Container";
+import { SiteContainer } from "@/components/ui/SiteContainer";
 import { Button } from "@/components/ui/Button";
 
 type NavItem = { href: string; label: string };
@@ -83,7 +83,10 @@ export function Header() {
 
   // The redesigned home page opens on a dark hero, so the header floats over
   // it transparently and only gains a background once you scroll past it.
-  const overlay = pathname === "/";
+  // Vercel renders the home page as "/index" when it regenerates it. Without
+  // that case the server sends the solid header, and hydration never corrects
+  // the class until a scroll changes state.
+  const overlay = pathname === "/" || pathname === "/index";
 
   useEffect(() => {
     if (!overlay) return;
@@ -108,26 +111,26 @@ export function Header() {
           : "sticky border-b border-white/10 bg-parish-900"
       )}
     >
-      <Container className="flex h-20 items-center justify-between gap-4">
+      <SiteContainer className="flex h-20 items-center justify-between gap-4">
         <Link
           href="/"
-          className="flex shrink-0 items-center gap-2.5 text-white transition-colors"
+          className="flex min-w-0 items-center gap-2.5 text-white transition-colors"
         >
           <Image
             src="/logo.png"
             alt="Logo Paroki Santo Yohanes Gabriel Perboyre"
             width={56}
             height={56}
-            className="h-14 w-14 object-contain"
+            className="h-12 w-12 shrink-0 object-contain sm:h-14 sm:w-14"
           />
           <span className="flex flex-col leading-tight">
-            <span className="whitespace-nowrap font-display text-base sm:text-lg">
+            <span className="font-display text-sm sm:text-lg lg:whitespace-nowrap lg:text-base xl:text-lg">
               Paroki Santo Yohanes Gabriel Perboyre
             </span>
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-7 md:flex">
+        <nav className="hidden items-center gap-5 lg:flex xl:gap-7">
           {NAV.map((entry) =>
             "items" in entry ? (
               <DesktopDropdown
@@ -154,21 +157,21 @@ export function Header() {
         </div>
 
         <button
-          className="flex h-9 w-9 items-center justify-center rounded-full text-white md:hidden"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white lg:hidden"
           onClick={() => setOpen((v) => !v)}
           aria-label="Buka menu"
         >
           {open ? <X size={20} /> : <Menu size={20} />}
         </button>
-      </Container>
+      </SiteContainer>
 
       <div
         className={cn(
-          "overflow-y-auto overflow-x-hidden border-t border-parish-100 bg-cream-50 md:hidden transition-[max-height] duration-300",
+          "overflow-y-auto overflow-x-hidden border-t border-parish-100 bg-cream-50 lg:hidden transition-[max-height] duration-300",
           open ? "max-h-[80vh]" : "max-h-0 border-t-0"
         )}
       >
-        <Container className="flex flex-col gap-1 py-3">
+        <SiteContainer className="flex flex-col gap-1 py-3">
           {NAV.map((entry) =>
             "items" in entry ? (
               <div key={entry.label} className="py-1">
@@ -207,7 +210,7 @@ export function Header() {
           >
             Lihat Jadwal Misa
           </Link>
-        </Container>
+        </SiteContainer>
       </div>
     </header>
   );

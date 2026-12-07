@@ -144,6 +144,17 @@ body {
   font-size: 1.18em;
 }
 
+/* Short rich text beside an icon (footer, contact card): follow the parent's
+   size and line height so the icon lines up with the first line. */
+.rich-text-content.rich-text-compact .ql-editor {
+  font-size: inherit;
+  line-height: inherit !important;
+}
+
+.rich-text-content.rich-text-compact .ql-editor p {
+  margin-bottom: 0.35em !important;
+}
+
 /* ─────────────────────────────────────────────────────────────
    Homepage redesign — motion. See DESIGN-SYSTEM.md §3.
    Durations are multiplied by --m so the tempo can be tuned globally.

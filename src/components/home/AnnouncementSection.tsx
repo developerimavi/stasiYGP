@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Megaphone } from "lucide-react";
+import { PriorityBadge } from "@/components/ui/PriorityBadge";
 import { formatDate, stripHtmlExcerpt } from "@/lib/format";
 import type { Announcement } from "@/types/database";
 
@@ -42,16 +42,11 @@ export function AnnouncementSection({ announcements }: { announcements: Announce
               </span>
 
               <span>
-                <span className="flex items-center gap-2.5">
+                <span className="flex flex-wrap items-center gap-2.5">
                   <span className="font-display text-[24px] leading-tight sm:text-[30px]">
                     {a.title}
                   </span>
-                  {a.is_priority && (
-                    <span className="flex shrink-0 items-center gap-1 text-[10px] uppercase tracking-[.16em] text-gold-600">
-                      <Megaphone size={11} />
-                      Penting
-                    </span>
-                  )}
+                  {a.is_priority && <PriorityBadge />}
                 </span>
                 <span className="mt-1.5 line-clamp-1 block text-sm text-parish-700/70">
                   {stripHtmlExcerpt(a.content)}

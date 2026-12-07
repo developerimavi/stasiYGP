@@ -30,7 +30,7 @@ export default async function EditHeroSlidePage({
           action={action}
           values={row}
           fields={[
-            { type: "image", name: "image_url", label: "Gambar" },
+            { type: "image", name: "image_url", label: "Gambar (disarankan landscape 1920×1080)" },
             { type: "text", name: "title", label: "Judul", required: true },
             { type: "text", name: "subtitle", label: "Subjudul" },
             { type: "text", name: "link_url", label: "Tautan (opsional)" },

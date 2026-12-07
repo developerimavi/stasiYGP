@@ -21,6 +21,9 @@ export default async function IntensiMisaPage() {
     ["Persembahan", info.offering_info],
   ].filter(([, v]) => v) as [string, string][];
 
+  // wa.me needs the international form: 0812… becomes 62812…
+  const waNumber = info.contact_wa?.replace(/\D/g, "").replace(/^0/, "62");
+
   return (
     <PageSection
       eyebrow="Liturgi"
@@ -33,7 +36,16 @@ export default async function IntensiMisaPage() {
             <div className="flex items-center gap-3 border-b border-parish-200/60 pb-6">
               <Phone size={18} className="shrink-0 text-gold-600" />
               <span className="text-sm text-parish-800">
-                Hubungi <strong>{info.contact_wa}</strong> untuk menyampaikan intensi
+                Hubungi{" "}
+                <a
+                  href={`https://wa.me/${waNumber}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-bold text-parish-600 underline hover:text-parish-800"
+                >
+                  {info.contact_wa}
+                </a>{" "}
+                untuk menyampaikan intensi
                 misa.
               </span>
             </div>

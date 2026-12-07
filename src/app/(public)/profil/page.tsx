@@ -1,9 +1,9 @@
 import { MapPin, Phone, Mail, Clock, ExternalLink } from "lucide-react";
-import { Container } from "@/components/ui/Container";
+import { SiteContainer } from "@/components/ui/SiteContainer";
 import { Card } from "@/components/ui/Card";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
-import { ParishMap } from "@/components/ParishMap";
+import { ParishMap, mapsLink } from "@/components/ParishMap";
 import { RichTextContent } from "@/components/ui/RichTextContent";
 import { HistoryPhotoSlider } from "@/components/profil/HistoryPhotoSlider";
 import { getParishProfile } from "@/lib/queries";
@@ -34,7 +34,7 @@ export default async function ProfilPage() {
   ].filter((u): u is string => Boolean(u));
 
   return (
-    <Container className="py-16">
+    <SiteContainer className="py-16">
       <SectionHeading
         eyebrow="Tentang Kami"
         title={profile.stasi_name}
@@ -99,9 +99,9 @@ export default async function ProfilPage() {
             <h3 className="text-sm font-semibold uppercase tracking-wide text-gold-600">
               Kontak & Alamat
             </h3>
-            <div className="flex items-start gap-2 text-sm text-parish-800">
-              <MapPin size={16} className="mt-0.5 shrink-0 text-parish-500" />
-              <RichTextContent html={profile.address} />
+            <div className="flex items-start gap-2 text-sm leading-[1.6] text-parish-800">
+              <MapPin size={16} className="mt-[calc((1lh-16px)/2)] shrink-0 text-parish-500" />
+              <RichTextContent html={profile.address} className="rich-text-compact" />
             </div>
             {profile.phone1 && (
               <p className="flex items-center gap-2 text-sm text-parish-800">
@@ -116,9 +116,9 @@ export default async function ProfilPage() {
               </p>
             )}
             {profile.office_hours && (
-              <div className="flex items-start gap-2 text-sm text-parish-800">
-                <Clock size={16} className="mt-0.5 shrink-0 text-parish-500" />
-                <RichTextContent html={profile.office_hours} />
+              <div className="flex items-start gap-2 text-sm leading-[1.6] text-parish-800">
+                <Clock size={16} className="mt-[calc((1lh-16px)/2)] shrink-0 text-parish-500" />
+                <RichTextContent html={profile.office_hours} className="rich-text-compact" />
               </div>
             )}
 
@@ -128,7 +128,7 @@ export default async function ProfilPage() {
                 title={`Lokasi ${profile.stasi_name}`}
               />
               <a
-                href="https://www.google.com/maps?q=-7.2703455,112.812843"
+                href={mapsLink(profile.map_embed_url)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-sm font-medium text-parish-600 hover:text-parish-700"
@@ -140,6 +140,6 @@ export default async function ProfilPage() {
           </Card>
         </div>
       </div>
-    </Container>
+    </SiteContainer>
   );
 }

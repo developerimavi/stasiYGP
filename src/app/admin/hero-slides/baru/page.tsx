@@ -18,7 +18,7 @@ export default async function NewHeroSlidePage() {
           cancelHref="/admin/hero-slides"
           action={action}
           fields={[
-            { type: "image", name: "image_url", label: "Gambar" },
+            { type: "image", name: "image_url", label: "Gambar (disarankan landscape 1920×1080)" },
             { type: "text", name: "title", label: "Judul", required: true },
             { type: "text", name: "subtitle", label: "Subjudul" },
             { type: "text", name: "link_url", label: "Tautan (opsional)", placeholder: "/jadwal-misa" },

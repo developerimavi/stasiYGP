@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Megaphone, Paperclip } from "lucide-react";
+import { ArrowLeft, Paperclip } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Badge } from "@/components/ui/Badge";
 import { RichTextContent } from "@/components/ui/RichTextContent";
+import { PriorityBadge } from "@/components/ui/PriorityBadge";
 import { Gallery } from "@/components/articles/Gallery";
 import { formatDate, stripHtmlExcerpt } from "@/lib/format";
 import { getAnnouncementBySlug } from "@/lib/queries";
@@ -48,12 +49,7 @@ export default async function AnnouncementDetailPage({
 
       <div className="mt-5 flex flex-wrap items-center gap-3">
         <Badge>{announcement.category}</Badge>
-        {announcement.is_priority && (
-          <span className="flex items-center gap-1 text-xs font-semibold text-gold-600">
-            <Megaphone size={12} />
-            Penting
-          </span>
-        )}
+        {announcement.is_priority && <PriorityBadge />}
       </div>
 
       <h1 className="mt-4 font-display text-3xl leading-tight text-parish-900 sm:text-4xl">

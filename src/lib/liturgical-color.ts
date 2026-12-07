@@ -67,10 +67,10 @@ export const LITURGICAL_COLOR_STYLES: Record<
   },
   ungu: {
     label: "Ungu",
-    dot: "bg-violet-600",
-    bg: "bg-violet-50",
-    text: "text-violet-700",
-    solid: "bg-violet-600",
+    dot: "bg-[#4f3560]",
+    bg: "bg-[#f7f4fa]",
+    text: "text-[#4f3560]",
+    solid: "bg-[#4f3560]",
     solidText: "text-white",
   },
   merah_muda: {

@@ -117,15 +117,17 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
             />
           </div>
         ))}
-        {/* Neutral scrim rather than a green tint — the photo keeps its own
-            colour, but the headline and nav stay legible over it. */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/10" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
       </div>
+
+      {/* Neutral scrim rather than a green tint — the photo keeps its own
+          colour, but the headline and nav stay legible over it. It sits outside
+          the parallax layer so it never moves and always reaches every edge. */}
+      <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/10" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
 
       <div
         ref={textRef}
-        className="relative z-10 flex min-h-[86vh] flex-col justify-center gap-7 px-6 py-32 sm:px-10 lg:px-14"
+        className="relative z-10 mx-auto flex min-h-[86vh] w-full max-w-[calc(1240px+7rem)] flex-col justify-center gap-7 px-6 py-32 sm:px-10 lg:px-14"
       >
         <div
           className="flex items-center gap-4"
@@ -190,7 +192,7 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
       </div>
 
       {slides.length > 1 && (
-        <div className="absolute bottom-10 left-6 z-10 flex items-center gap-5 sm:left-10 lg:left-14">
+        <div className="absolute inset-x-0 bottom-10 z-10 mx-auto flex w-full max-w-[calc(1240px+7rem)] items-center gap-3 px-6 sm:gap-5 sm:px-10 lg:px-14">
           <div className="flex gap-2">
             {slides.map((s, i) => (
               <button
@@ -204,7 +206,7 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
               />
             ))}
           </div>
-          <span className="text-[10px] uppercase tracking-[.22em] text-white/40">
+          <span className="whitespace-nowrap text-[10px] uppercase tracking-[.22em] text-white/40">
             {String(active + 1).padStart(2, "0")} / {String(slides.length).padStart(2, "0")}
           </span>
           <div className="flex gap-1">

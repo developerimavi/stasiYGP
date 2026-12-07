@@ -3,6 +3,12 @@
 export const DEFAULT_MAP_EMBED_URL =
   "https://www.google.com/maps?q=-7.2703455,112.812843&z=17&output=embed";
 
+/** The full Google Maps page for the same spot the embed shows. */
+export function mapsLink(embedUrl?: string | null) {
+  const url = embedUrl?.includes("output=embed") ? embedUrl : DEFAULT_MAP_EMBED_URL;
+  return url.replace(/&output=embed/, "");
+}
+
 export function ParishMap({
   src,
   title,

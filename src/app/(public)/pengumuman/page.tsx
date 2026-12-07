@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { Megaphone } from "lucide-react";
 import { PageSection, RevealItem } from "@/components/ui/PageSection";
+import { PriorityBadge } from "@/components/ui/PriorityBadge";
 import { formatDate, stripHtmlExcerpt } from "@/lib/format";
 import { getAnnouncements } from "@/lib/queries";
 import type { Metadata } from "next";
@@ -39,12 +39,7 @@ export default async function PengumumanPage() {
                   <span className="shrink-0 text-[10px] uppercase tracking-[.16em] text-gold-600">
                     {a.category}
                   </span>
-                  {a.is_priority && (
-                    <span className="flex shrink-0 items-center gap-1 text-[10px] uppercase tracking-[.16em] text-gold-600">
-                      <Megaphone size={11} />
-                      Penting
-                    </span>
-                  )}
+                  {a.is_priority && <PriorityBadge />}
                 </span>
                 <span className="mt-1.5 line-clamp-1 block text-sm text-parish-700/70">
                   {stripHtmlExcerpt(a.content)}

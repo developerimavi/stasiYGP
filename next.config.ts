@@ -2,6 +2,9 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
+    // Serve images straight from Supabase. Vercel's optimizer returns 402 once
+    // the plan's image quota is used up, which left photos broken.
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: "https",
