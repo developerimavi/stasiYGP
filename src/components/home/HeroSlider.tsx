@@ -96,8 +96,10 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
   // "Perboyre" does not leave one line far wider than the other.
   const lines = splitHeadline(slide.title);
 
+  // A fixed height, not a minimum: every slide gets the same frame however
+  // long its headline is. The floor keeps the longest copy from clipping.
   return (
-    <section className="relative min-h-[86vh] w-full overflow-hidden bg-neutral-900">
+    <section className="relative h-[max(86vh,720px)] w-full overflow-hidden bg-neutral-900 lg:h-[max(86vh,640px)]">
       <div ref={photoRef} className="absolute inset-0 will-change-transform">
         {slides.map((s, i) => (
           <div
@@ -127,7 +129,7 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
 
       <div
         ref={textRef}
-        className="relative z-10 mx-auto flex min-h-[86vh] w-full max-w-[calc(1240px+7rem)] flex-col justify-center gap-7 px-6 py-32 sm:px-10 lg:px-14"
+        className="relative z-10 mx-auto flex h-full w-full max-w-[calc(1240px+7rem)] flex-col justify-center gap-7 px-6 py-24 sm:px-10 lg:px-14"
       >
         <div
           className="flex items-center gap-4"
