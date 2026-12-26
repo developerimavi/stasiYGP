@@ -91,7 +91,8 @@ export function WelcomeModal({ slides }: { slides: WelcomeSlide[] }) {
             </div>
           )}
           <div className="flex flex-col gap-6 sm:flex-row">
-            {active.photo_url ? (
+            {/* No photo, no placeholder: the text simply takes the full width. */}
+            {active.photo_url && (
               <div className="relative aspect-[3/4] w-full shrink-0 overflow-hidden border border-parish-100 sm:h-[336px] sm:w-[252px]">
                 <Image
                   src={active.photo_url}
@@ -101,18 +102,6 @@ export function WelcomeModal({ slides }: { slides: WelcomeSlide[] }) {
                   sizes="(min-width: 640px) 252px, 100vw"
                 />
               </div>
-            ) : (
-              active.name && (
-                <div className="flex aspect-[3/4] w-full shrink-0 items-center justify-center bg-parish-50 font-display text-6xl text-parish-500 sm:h-[336px] sm:w-[252px]">
-                  {active.name
-                    .split(" ")
-                    .filter(Boolean)
-                    .slice(0, 2)
-                    .map((w) => w[0])
-                    .join("")
-                    .toUpperCase()}
-                </div>
-              )
             )}
 
             <div className="min-w-0 flex-1">
