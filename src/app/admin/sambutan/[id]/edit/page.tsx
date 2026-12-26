@@ -32,6 +32,12 @@ export default async function EditWelcomeSlidePage({
           fields={[
             { type: "text", name: "title", label: "Judul Tab", required: true },
             { type: "image", name: "photo_url", label: "Foto" },
+            {
+              type: "text",
+              name: "video_url",
+              label: "Video YouTube (opsional)",
+              placeholder: "https://www.youtube.com/watch?v=...",
+            },
             { type: "text", name: "name", label: "Nama" },
             { type: "richtext", name: "content", label: "Isi Sambutan" },
             {

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { X } from "lucide-react";
 import { RichTextContent } from "@/components/ui/RichTextContent";
+import { youtubeId } from "@/lib/youtube";
 import type { WelcomeSlide } from "@/types/database";
 
 export function WelcomeModal({ slides }: { slides: WelcomeSlide[] }) {
@@ -26,6 +27,7 @@ export function WelcomeModal({ slides }: { slides: WelcomeSlide[] }) {
   if (slides.length === 0 || !open) return null;
 
   const active = slides.find((s) => s.id === activeId) ?? slides[0];
+  const videoId = youtubeId(active.video_url);
 
   return (
     <div
@@ -75,6 +77,19 @@ export function WelcomeModal({ slides }: { slides: WelcomeSlide[] }) {
         {/* Photo on the left, with the title, name and greeting all running
             down the right so the column beside the portrait isn't left empty. */}
         <div className="overflow-y-auto px-8 py-7">
+          {videoId && (
+            // Keyed by id so switching tabs stops the previous video.
+            <div key={videoId} className="mb-7 aspect-video w-full overflow-hidden bg-black">
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${videoId}?rel=0`}
+                title={active.title}
+                className="h-full w-full border-0"
+                allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+                allowFullScreen
+                referrerPolicy="strict-origin-when-cross-origin"
+              />
+            </div>
+          )}
           <div className="flex flex-col gap-6 sm:flex-row">
             {active.photo_url ? (
               <div className="relative aspect-[3/4] w-full shrink-0 overflow-hidden border border-parish-100 sm:h-[336px] sm:w-[252px]">

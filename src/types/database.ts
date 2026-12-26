@@ -229,6 +229,7 @@ export interface WelcomeSlide {
   title: string;
   name: string | null;
   photo_url: string | null;
+  video_url: string | null;
   content: string;
   status: ContentStatus;
   sort_order: number;

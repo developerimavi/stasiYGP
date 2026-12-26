@@ -254,6 +254,7 @@ create table welcome_slides (
   title text not null,
   name text,
   photo_url text,
+  video_url text,
   content text not null,
   status text not null default 'draft' check (status in ('draft', 'published')),
   sort_order int not null default 0,
