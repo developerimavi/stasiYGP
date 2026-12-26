@@ -4,7 +4,8 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { X } from "lucide-react";
 import { RichTextContent } from "@/components/ui/RichTextContent";
-import { youtubeId } from "@/lib/youtube";
+import { youtubeVideo } from "@/lib/youtube";
+import { YouTubeFacade } from "@/components/home/YouTubeFacade";
 import type { WelcomeSlide } from "@/types/database";
 
 export function WelcomeModal({ slides }: { slides: WelcomeSlide[] }) {
@@ -27,7 +28,7 @@ export function WelcomeModal({ slides }: { slides: WelcomeSlide[] }) {
   if (slides.length === 0 || !open) return null;
 
   const active = slides.find((s) => s.id === activeId) ?? slides[0];
-  const videoId = youtubeId(active.video_url);
+  const video = youtubeVideo(active.video_url);
 
   return (
     <div
@@ -77,16 +78,14 @@ export function WelcomeModal({ slides }: { slides: WelcomeSlide[] }) {
         {/* Photo on the left, with the title, name and greeting all running
             down the right so the column beside the portrait isn't left empty. */}
         <div className="overflow-y-auto px-8 py-7">
-          {videoId && (
-            // Keyed by id so switching tabs stops the previous video.
-            <div key={videoId} className="mb-7 aspect-video w-full overflow-hidden bg-black">
-              <iframe
-                src={`https://www.youtube-nocookie.com/embed/${videoId}?rel=0`}
+          {video && (
+            <div className="mb-7">
+              {/* Keyed by id so switching tabs resets to the cover and stops the old video. */}
+              <YouTubeFacade
+                key={video.id}
+                id={video.id}
                 title={active.title}
-                className="h-full w-full border-0"
-                allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
-                allowFullScreen
-                referrerPolicy="strict-origin-when-cross-origin"
+                portrait={video.portrait}
               />
             </div>
           )}

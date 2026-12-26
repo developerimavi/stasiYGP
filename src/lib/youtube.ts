@@ -26,3 +26,16 @@ export function youtubeId(input: string | null | undefined): string | null {
 
   return id && /^[\w-]{11}$/.test(id) ? id : null;
 }
+
+/**
+ * Video id plus orientation. Shorts links are vertical; for any other vertical
+ * video the admin adds `#vertikal` to the end of the link.
+ */
+export function youtubeVideo(
+  input: string | null | undefined
+): { id: string; portrait: boolean } | null {
+  const id = youtubeId(input);
+  if (!id || !input) return null;
+  const portrait = /\/shorts\//.test(input) || /#.*(vertikal|portrait)/i.test(input);
+  return { id, portrait };
+}

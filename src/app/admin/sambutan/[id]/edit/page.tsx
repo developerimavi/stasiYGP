@@ -35,7 +35,7 @@ export default async function EditWelcomeSlidePage({
             {
               type: "text",
               name: "video_url",
-              label: "Video YouTube (opsional)",
+              label: "Video YouTube (opsional). Untuk video vertikal, tambahkan #vertikal di akhir link",
               placeholder: "https://www.youtube.com/watch?v=...",
             },
             { type: "text", name: "name", label: "Nama" },
